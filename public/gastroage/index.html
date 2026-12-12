@@ -242,6 +242,7 @@
     .concept-card {
       border-radius: 18px;
     }
+    .about-mobile-photo { display: none; }
     @media (max-width: 900px) {
       .topbar { top: 10px; left: 12px; width: calc(var(--page-width, 100vw) - 24px); }
       .topbar .nav { height: 66px; padding: 0 14px; }
@@ -251,11 +252,15 @@
     @media (max-width: 640px) {
       html { scroll-padding-top: 82px; }
       .topbar { top: 8px; left: 8px; width: calc(var(--page-width, 100vw) - 16px); }
-      .topbar .nav { height: 58px; padding: 0 10px; border-radius: 16px; }
-      .hero { padding-top: 80px; }
+      .topbar .nav { height: 66px; padding: 0 11px; border-radius: 18px; }
+      .hero { padding-top: 90px; }
+      .brand-logo { width: 42px; height: 42px; flex-basis: 42px; }
+      .wordmark strong { font-size: 17px; }
       .wordmark small { display: none; }
-      .wordmark { max-width: 124px; }
-      .nav-social a.nav-cta { min-height: 34px; padding: 7px 10px; font-size: 12px; }
+      .wordmark { max-width: 132px; }
+      .nav-social a { width: 34px; height: 34px; }
+      .nav-social img { width: 26px; height: 26px; }
+      .nav-social a.nav-cta { min-height: 38px; padding: 8px 12px; font-size: 13px; }
       .contact-widget { right: calc(100vw - var(--page-width, 100vw) + 13px); }
       .hero-photo {
         left: 0;
@@ -269,6 +274,17 @@
       }
       .hero-text { display: none; }
       .hero-cta { margin-top: 40px; }
+      .about-mobile-photo {
+        display: block;
+        width: calc(100% + 36px);
+        max-width: none;
+        height: 300px;
+        margin: 12px -18px 18px;
+        border-radius: 16px;
+        object-fit: cover;
+        object-position: center top;
+      }
+      .about-visual { display: none !important; }
     }
     .chat-widget[hidden] { display: none; }
     .chat-widget {
@@ -424,6 +440,7 @@
           <p class="kicker">Обо мне</p>
           <h2>Денис Вадимович Гондусов</h2>
           <p class="about-roles">Врач-гастроэнтеролог, эндоскопист, диетолог и нутрициолог</p>
+          <img class="about-mobile-photo" src="assets/doctor-about-next.webp" alt="Денис Вадимович Гондусов" loading="lazy">
           <div class="about-stats" aria-label="Опыт и квалификация"><div class="stat-card"><strong data-counter="8" data-suffix=" лет">8 лет</strong><span>врачебной практики</span></div><div class="stat-card"><strong class="stat-qualification">Высшая</strong><span>категория</span></div><div class="stat-card"><strong data-counter="5000" data-suffix="+">5 000+</strong><span>пациентов</span></div></div>
           <h3 class="about-subhead">Гастроэнтерология и эндоскопия — в одной практике</h3>
           <p>Работаю в НМИЦ онкологии Ростова-на-Дону и принимаю пациентов в медицинском центре «Семья». Веду гастроэнтерологический приём и выполняю эндоскопические исследования.</p>
