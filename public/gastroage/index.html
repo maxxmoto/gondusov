@@ -230,6 +230,18 @@
     }
     .hero-photo { bottom: 28px; }
     .hero-cta { margin-top: 36px; }
+    .comparison-download {
+      width: 54px;
+      height: 58px;
+      padding: 5px;
+      justify-content: center;
+    }
+    .comparison-download .pdf-mark {
+      margin: 0;
+    }
+    .concept-card {
+      border-radius: 18px;
+    }
     @media (max-width: 900px) {
       .topbar { top: 10px; left: 12px; width: calc(var(--page-width, 100vw) - 24px); }
       .topbar .nav { height: 66px; padding: 0 14px; }
@@ -245,9 +257,93 @@
       .wordmark { max-width: 124px; }
       .nav-social a.nav-cta { min-height: 34px; padding: 7px 10px; font-size: 12px; }
       .contact-widget { right: calc(100vw - var(--page-width, 100vw) + 13px); }
-      .hero-photo { bottom: 24px; }
+      .hero-photo {
+        left: 0;
+        right: 0;
+        bottom: 36px;
+        width: 100%;
+        max-width: 100%;
+        height: 57%;
+        object-fit: cover;
+        object-position: center top;
+      }
       .hero-text { display: none; }
-      .hero-cta { margin-top: 30px; }
+      .hero-cta { margin-top: 40px; }
+    }
+    .chat-widget[hidden] { display: none; }
+    .chat-widget {
+      position: fixed;
+      right: 24px;
+      bottom: 96px;
+      z-index: 2600;
+      width: 310px;
+      max-width: calc(100vw - 32px);
+      overflow: hidden;
+      border: 1px solid #ececec;
+      border-radius: 18px;
+      background: #fff;
+      box-shadow: 0 16px 48px rgba(0, 0, 0, .16);
+      animation: chatIn .35s ease;
+    }
+    @keyframes chatIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+    .chat-widget .chat-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 16px;
+      background: linear-gradient(135deg, #0b3b44 0%, #0ABAB5 120%);
+      color: #fff;
+    }
+    .chat-widget .chat-avatar { width: 38px; height: 38px; border-radius: 50%; background: #fff; object-fit: cover; display: block; }
+    .chat-widget .chat-head-text { display: flex; flex-direction: column; line-height: 1.25; }
+    .chat-widget .chat-head-name { font-weight: 700; font-size: 14.5px; }
+    .chat-widget .chat-head-status { font-size: 12px; color: rgba(255,255,255,.85); }
+    .chat-widget .chat-close {
+      display: flex; align-items: center; justify-content: center;
+      width: 30px; height: 30px; margin-left: auto; padding: 0;
+      border: 0; border-radius: 50%; background: none; color: #fff;
+      font-size: 22px; line-height: 1; cursor: pointer;
+    }
+    .chat-widget .chat-close:hover { background: rgba(255,255,255,.18); }
+    .chat-widget .chat-body { padding: 14px 16px 18px; }
+    .chat-widget .chat-bubble { margin-bottom: 12px; padding: 12px 14px; border-radius: 14px 14px 14px 4px; background: #f1f4f5; color: #333; font-size: 14px; line-height: 1.55; }
+    .chat-widget .chat-bubble p { margin: 0; }
+    .chat-widget .chat-cta {
+      position: relative;
+      overflow: hidden;
+      display: flex; align-items: center; justify-content: center; width: 100%;
+      padding: 12px 18px; border-radius: 30px; background: #0088cc; color: #fff;
+      font-size: 14px; font-weight: 700; text-decoration: none;
+      transition: background .2s, transform .2s;
+    }
+    .chat-widget .chat-cta:hover { background: #0075b1; transform: translateY(-1px); }
+    .chat-widget .chat-cta::after {
+      content: "";
+      position: absolute;
+      top: 50%; left: 50%;
+      width: 55%; height: 180%;
+      transform: translate(-60%, -50%) skewX(-20deg);
+      background: linear-gradient(100deg, rgba(255,255,255,0), rgba(255,255,255,.35) 40%, rgba(255,255,255,.6) 50%, rgba(255,255,255,.35) 60%, rgba(255,255,255,0));
+      animation: chatSheen 2.8s ease-in-out infinite;
+      pointer-events: none;
+    }
+    @keyframes chatSheen {
+      0% { transform: translate(-320%, -50%) skewX(-20deg); }
+      45%, 100% { transform: translate(220%, -50%) skewX(-20deg); }
+    }
+    .float-telegram {
+      position: fixed; right: 20px; bottom: 20px; z-index: 2500;
+      display: flex; align-items: center; justify-content: center;
+      width: 58px; height: 58px; border-radius: 50%;
+      background: #fff; box-shadow: 0 8px 24px rgba(10,186,181,.5);
+      transition: transform .25s, box-shadow .25s;
+    }
+    .float-telegram:hover { transform: translateY(-3px) scale(1.05); box-shadow: 0 12px 30px rgba(10,186,181,.6); }
+    .float-telegram-icon { width: 40px; height: 40px; display: block; border-radius: 50%; object-fit: contain; }
+    @media (max-width: 768px) {
+      .float-telegram { right: 28px; bottom: 28px; width: 54px; height: 54px; }
+      .float-telegram-icon { width: 36px; height: 36px; }
+      .chat-widget { right: 16px; bottom: 92px; }
     }
     @media (max-width: 380px) {
       .wordmark strong { font-size: 14px; }
@@ -483,22 +579,25 @@
     <span>Информационная страница авторской медицинской программы</span>
   </div></footer>
 
-  <div class="contact-widget">
-    <section class="chat-panel" id="doctor-chat-panel" role="dialog" aria-labelledby="chat-title" aria-describedby="chat-greeting" hidden>
-      <header class="chat-head">
-        <img class="chat-avatar" src="assets/chat-avatar.webp" alt="">
-        <span class="chat-identity"><strong id="chat-title">Гондусов Денис</strong><small><span class="chat-online">онлайн · гастроэнтеролог</span></small></span>
-        <button class="chat-close" type="button" aria-label="Закрыть окно связи">×</button>
-      </header>
-      <div class="chat-content">
-        <p class="chat-greeting" id="chat-greeting">Здравствуйте! Я — врач Денис Вадимович Гондусов. Задайте свой вопрос — отвечу лично.</p>
-        <a class="chat-send" href="https://t.me/Dr_161?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%9F%D0%B8%D1%88%D1%83%20%D1%81%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0%20drgondusov.ru.%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%B4%D0%B0%D1%82%D1%8C%20%D0%B2%D0%BE%D0%BF%D1%80%D0%BE%D1%81.%20%D0%9E%D0%BF%D0%B8%D1%88%D1%83%20%D1%81%D0%B2%D0%BE%D1%8E%20%D0%BF%D1%80%D0%BE%D0%B1%D0%BB%D0%B5%D0%BC%D1%83%3A%20" target="_blank" rel="noopener">Написать</a>
+  <div class="chat-widget" id="main-chat-widget" role="dialog" aria-label="Чат с врачом" hidden>
+    <div class="chat-head">
+      <img src="../chatlogo.webp" alt="Гондусов Денис" class="chat-avatar" width="38" height="38">
+      <span class="chat-head-text">
+        <span class="chat-head-name">Гондусов Денис</span>
+        <span class="chat-head-status">Онлайн · гастроэнтеролог</span>
+      </span>
+      <button type="button" class="chat-close" aria-label="Закрыть">×</button>
+    </div>
+    <div class="chat-body">
+      <div class="chat-bubble">
+        <p>Здравствуйте! Я — врач Денис Вадимович Гондусов. Задайте свой вопрос — отвечу лично.</p>
       </div>
-    </section>
-    <button class="contact-launch" type="button" aria-label="Открыть окно связи с врачом" aria-expanded="false" aria-controls="doctor-chat-panel">
-      <img class="contact-launch-icon" src="assets/chat-message-icon.webp" alt="">
-    </button>
+      <a class="chat-cta" href="https://t.me/Dr_161?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%9F%D0%B8%D1%88%D1%83%20%D1%81%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0%20drgondusov.ru.%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%B4%D0%B0%D1%82%D1%8C%20%D0%B2%D0%BE%D0%BF%D1%80%D0%BE%D1%81.%20%D0%9E%D0%BF%D0%B8%D1%88%D1%83%20%D1%81%D0%B2%D0%BE%D1%8E%20%D0%BF%D1%80%D0%BE%D0%B1%D0%BB%D0%B5%D0%BC%D1%83%3A%20" target="_blank" rel="noopener">Написать</a>
+    </div>
   </div>
+  <a class="float-telegram" href="https://t.me/Dr_161?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%9F%D0%B8%D1%88%D1%83%20%D1%81%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0%20drgondusov.ru.%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%B4%D0%B0%D1%82%D1%8C%20%D0%B2%D0%BE%D0%BF%D1%80%D0%BE%D1%81.%20%D0%9E%D0%BF%D0%B8%D1%88%D1%83%20%D1%81%D0%B2%D0%BE%D1%8E%20%D0%BF%D1%80%D0%BE%D0%B1%D0%BB%D0%B5%D0%BC%D1%83%3A%20" target="_blank" rel="noopener" aria-label="Написать в Telegram" title="Написать в Telegram">
+    <img src="../chat.webp" alt="Написать в Telegram" class="float-telegram-icon">
+  </a>
   <dialog id="package-dialog" aria-labelledby="dialog-title"><div class="dialog-head"><div><p class="dialog-kicker">Состав программы</p><h2 id="dialog-title">Пакет</h2></div><button class="close" type="button" aria-label="Закрыть окно">×</button></div><div class="dialog-body"><p class="modal-intro">Перечень исследований и услуг, входящих в выбранный формат программы.</p><table class="modal-table"><tbody id="modal-rows"></tbody></table></div></dialog>
   <dialog id="lightbox" class="lightbox" aria-label="Просмотр изображения крупно"><button class="close" type="button" aria-label="Закрыть просмотр">×</button><img alt=""><p></p></dialog>
   <script>
@@ -560,17 +659,13 @@
         observer.observe(document.querySelector('.about-stats'));
       }else runCounters();
     }
-    const chatPanel=document.getElementById('doctor-chat-panel');
-    const chatLauncher=document.querySelector('.contact-launch');
-    const closeChat=()=>{chatPanel.hidden=true;chatLauncher.setAttribute('aria-expanded','false');};
-    chatLauncher.addEventListener('click',()=>{
-      const opening=chatPanel.hidden;
-      chatPanel.hidden=!opening;
-      chatLauncher.setAttribute('aria-expanded',String(opening));
-      if(opening)chatPanel.querySelector('.chat-close').focus();
-    });
-    chatPanel.querySelector('.chat-close').addEventListener('click',()=>{closeChat();chatLauncher.focus();});
-    document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!chatPanel.hidden){closeChat();chatLauncher.focus();}});
+    const mainChat=document.getElementById('main-chat-widget');
+    const mainChatClose=mainChat.querySelector('.chat-close');
+    const closeMainChat=()=>{mainChat.hidden=true;};
+    mainChatClose.addEventListener('click',closeMainChat);
+    document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!mainChat.hidden)closeMainChat();});
+    window.setTimeout(()=>{mainChat.hidden=false;},20000);
+    window.setInterval(()=>{mainChat.hidden=false;},30000);
     document.querySelectorAll('.step-card').forEach(card=>{
       const article=card.closest('.step');
       const fronts=card.querySelectorAll('.step-front');
