@@ -280,8 +280,14 @@ const server = createServer(async (req, res) => {
 
     const gastroAsset = url.pathname.match(/^\/gastroage\/assets\/(.+)\.(png|jpe?g)$/i);
     if (gastroAsset) {
-      redirect301(res, `/gastroage/assets/${gastroAsset[1]}.webp${url.search}`);
-      return;
+      const webpPath = `/gastroage/assets/${gastroAsset[1]}.webp`;
+      try {
+        await stat(join(DIST_DIR, webpPath));
+        redirect301(res, `${webpPath}${url.search}`);
+        return;
+      } catch {
+        // No optimized WebP copy — let the original image be served below.
+      }
     }
 
     if (url.pathname === '/roliki') {
