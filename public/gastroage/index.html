@@ -368,6 +368,111 @@
       .nav-social a.nav-cta { width: auto; height: auto; padding: 6px 8px; font-size: 11px; }
     }
   </style>
+  <link rel="preload" as="image" href="assets/mobile-doc.png" media="(max-width: 640px)">
+  <style>
+    /* ---- Mobile refinements ---- */
+    .hero-doc-mobile-wrap { display: none; }
+    .benefit-item > span:not(.benefit-visual) { min-width: 0; overflow-wrap: break-word; }
+    .step-flip-icon svg { width: 20px; height: 20px; stroke-width: 2.1; }
+    .passport-image { background: transparent; border-color: transparent; box-shadow: none; }
+
+    @media (max-width: 640px) {
+      /* Hero: keep the existing photo as the scene, put a sharp doctor cutout on top
+         of the fade mask, reveal the head above the button and drop the button lower. */
+      .benefit-item { gap: 8px; padding: 10px 4px; }
+      .benefit-visual { width: 42px; height: 42px; flex-basis: 42px; }
+      .benefit-visual img { width: 35px; height: 35px; }
+      .benefit-item > span:not(.benefit-visual) { font-size: 14px; line-height: 1.24; }
+      .hero-photo {
+        left: 0;
+        right: 0;
+        bottom: 0;
+        width: 100%;
+        max-width: 100%;
+        height: 57%;
+        object-fit: cover;
+        object-position: center top;
+        -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 28%);
+        mask-image: linear-gradient(180deg, transparent 0%, #000 28%);
+      }
+      .hero-doc-mobile-wrap {
+        display: block;
+        position: absolute;
+        z-index: 2;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        width: 100%;
+        max-width: 100%;
+        height: 57%;
+        pointer-events: none;
+      }
+      .hero-doc-mobile {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center top;
+      }
+      .hero-inner { position: relative; z-index: 3; }
+      .hero-cta { margin-top: 220px; }
+
+      /* Bigger messenger icons in the mobile header. */
+      .nav-social a:not(.nav-cta) { width: 40px; height: 40px; }
+      .nav-social img { width: 32px; height: 32px; }
+
+      /* Package covers: give the booklet more presence and keep it inside the card. */
+      .package .cover-stage {
+        width: min(100%, 255px);
+        height: auto;
+        aspect-ratio: 3 / 4;
+        margin: 10px auto 6px;
+        padding: 0;
+      }
+      .package .cover-stage img {
+        width: 100%;
+        height: 100%;
+        max-width: 100%;
+        object-fit: contain;
+        border-radius: 10px;
+      }
+
+      /* Closing image: smaller, tilted and pinned to the bottom-right border. */
+      .closing { min-height: 318px; overflow: hidden; }
+      .closing::before {
+        inset: auto -16px -12px auto;
+        width: min(48%, 190px);
+        height: 56%;
+        background-size: contain;
+        background-position: right bottom;
+        transform: rotate(-6deg);
+        transform-origin: 100% 100%;
+      }
+      .closing-inner { min-height: 318px; padding: 34px 0 92px; }
+      .closing p { font-size: 27px; max-width: 322px; }
+
+      /* Full-bleed about photo without creating horizontal scroll. */
+      .about-mobile-photo { width: 100vw; max-width: 100vw; margin-left: calc(50% - 50vw); margin-right: calc(50% - 50vw); }
+    }
+
+    @media (max-width: 420px) {
+      .about-mobile-photo { width: calc(100% + 28px); margin-left: -14px; margin-right: -14px; }
+    }
+
+    @media (max-width: 380px) {
+      .nav-social a:not(.nav-cta) { width: 34px; height: 34px; }
+      .nav-social img { width: 27px; height: 27px; }
+      .benefits-grid { grid-template-columns: 1fr; }
+      .benefit-item,
+      .benefit-item:first-child,
+      .benefit-item:nth-child(even),
+      .benefit-item:nth-child(n+3) { gap: 12px; padding: 12px 0; border-left: 0; border-top: 1px solid var(--line); }
+      .benefit-item:first-child { border-top: 0; padding-top: 2px; }
+      .benefit-item > span:not(.benefit-visual) { font-size: 15px; }
+      .benefit-visual { width: 44px; height: 44px; flex-basis: 44px; }
+      .benefit-visual img { width: 36px; height: 36px; }
+    }
+  </style>
 </head>
 <body>
   <header class="topbar">
@@ -386,6 +491,10 @@
   <main id="top">
     <section class="hero" aria-labelledby="hero-title">
       <img class="hero-photo" src="assets/doctor.webp" alt="" aria-hidden="true">
+      <picture class="hero-doc-mobile-wrap">
+        <source media="(max-width: 640px)" srcset="assets/mobile-doc.png">
+        <img class="hero-doc-mobile" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" aria-hidden="true" loading="eager" decoding="async">
+      </picture>
       <div class="wrap hero-inner">
         <div class="hero-copy">
           <p class="eyebrow">Программа персонального здоровья</p>
@@ -527,23 +636,23 @@
         </div>
         <div class="steps-grid">
           <article class="step"><div class="step-card" role="button" tabindex="0" aria-expanded="false" aria-label="Этап 01. Клиническая оценка. Показать подробности." data-step-name="Клиническая оценка">
-            <span class="step-flip-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.8 9A7 7 0 0 1 18 6.4L20 12M4 12l2 5.6A7 7 0 0 0 18.2 15"/></svg></span>
+            <span class="step-flip-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 8 16 8"/></svg></span>
             <div class="step-inner"><div class="step-face step-front"><span class="step-index">01</span><span class="step-title">Клиническая оценка</span></div><div class="step-face step-back" aria-hidden="true"><span class="step-back-index">ЭТАП 01</span><span class="step-title">Клиническая оценка</span><span class="step-description">Знакомство с историей здоровья, жалобами и индивидуальными факторами риска.</span></div></div>
           </div></article>
           <article class="step"><div class="step-card" role="button" tabindex="0" aria-expanded="false" aria-label="Этап 02. Обследования. Показать подробности." data-step-name="Обследования">
-            <span class="step-flip-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.8 9A7 7 0 0 1 18 6.4L20 12M4 12l2 5.6A7 7 0 0 0 18.2 15"/></svg></span>
+            <span class="step-flip-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 8 16 8"/></svg></span>
             <div class="step-inner"><div class="step-face step-front"><span class="step-index">02</span><span class="step-title">Обследования</span></div><div class="step-face step-back" aria-hidden="true"><span class="step-back-index">ЭТАП 02</span><span class="step-title">Обследования</span><span class="step-description">Выполняются эндоскопические исследования и диагностические процедуры, предусмотренные выбранным пакетом.</span></div></div>
           </div></article>
           <article class="step"><div class="step-card" role="button" tabindex="0" aria-expanded="false" aria-label="Этап 03. Лаборатория и морфология. Показать подробности." data-step-name="Лаборатория и морфология">
-            <span class="step-flip-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.8 9A7 7 0 0 1 18 6.4L20 12M4 12l2 5.6A7 7 0 0 0 18.2 15"/></svg></span>
+            <span class="step-flip-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 8 16 8"/></svg></span>
             <div class="step-inner"><div class="step-face step-front"><span class="step-index">03</span><span class="step-title">Лаборатория и морфология</span></div><div class="step-face step-back" aria-hidden="true"><span class="step-back-index">ЭТАП 03</span><span class="step-title">Лаборатория и морфология</span><span class="step-description">Проводится расширенная лабораторная оценка; биопсийный материал направляется на морфологическое исследование, если биопсия была выполнена.</span></div></div>
           </div></article>
           <article class="step"><div class="step-card" role="button" tabindex="0" aria-expanded="false" aria-label="Этап 04. Интерпретация. Показать подробности." data-step-name="Интерпретация">
-            <span class="step-flip-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.8 9A7 7 0 0 1 18 6.4L20 12M4 12l2 5.6A7 7 0 0 0 18.2 15"/></svg></span>
+            <span class="step-flip-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 8 16 8"/></svg></span>
             <div class="step-inner"><div class="step-face step-front"><span class="step-index">04</span><span class="step-title">Интерпретация</span></div><div class="step-face step-back" aria-hidden="true"><span class="step-back-index">ЭТАП 04</span><span class="step-title">Интерпретация</span><span class="step-description">Результаты сопоставляются с жалобами и историей здоровья, после чего формируется клиническое заключение.</span></div></div>
           </div></article>
           <article class="step"><div class="step-card" role="button" tabindex="0" aria-expanded="false" aria-label="Этап 05. Персональный паспорт. Показать подробности." data-step-name="Персональный паспорт">
-            <span class="step-flip-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.8 9A7 7 0 0 1 18 6.4L20 12M4 12l2 5.6A7 7 0 0 0 18.2 15"/></svg></span>
+            <span class="step-flip-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 8 16 8"/></svg></span>
             <div class="step-inner"><div class="step-face step-front"><span class="step-index">05</span><span class="step-title">Персональный паспорт</span></div><div class="step-face step-back" aria-hidden="true"><span class="step-back-index">ЭТАП 05</span><span class="step-title">Персональный паспорт</span><span class="step-description">В документ входят результаты обследований, персональные рекомендации и индивидуальный план профилактики и наблюдения.</span></div></div>
           </div></article>
         </div>
@@ -559,15 +668,15 @@
         <div class="passport-list">
           <article class="passport-row">
             <div class="passport-copy"><p class="kicker">01 · Морфология</p><h3>Протокол гистологического исследования</h3><p>Структурированная фиксация результатов исследования биопсийного материала: от описания образцов до итогового заключения.</p></div>
-            <figure class="passport-image histology-spread" role="button" tabindex="0" aria-label="Открыть разворот с протоколом гистологии" data-image="assets/passport-histology-spread.webp" data-caption="Протокол гистологического исследования"><img src="assets/passport-histology-spread.webp" alt="Разворот паспорта с протоколом гистологического исследования" loading="lazy"></figure>
+            <figure class="passport-image histology-spread" role="button" tabindex="0" aria-label="Открыть разворот с протоколом гистологии" data-image="assets/passport-histology.png" data-caption="Протокол гистологического исследования"><img src="assets/passport-histology.png" alt="Разворот паспорта с протоколом гистологического исследования" loading="lazy"></figure>
           </article>
           <article class="passport-row reverse">
             <div class="passport-copy"><p class="kicker">02 · Лабораторная оценка</p><h3>Результаты анализов и гастропанель</h3><p>Показатели собраны в едином формате с единицами измерения, референсными значениями и разделом для интерпретации.</p></div>
-            <figure class="passport-image" role="button" tabindex="0" aria-label="Открыть разворот с результатами лабораторных исследований" data-image="assets/passport-labs.webp" data-caption="Результаты лабораторных исследований и гастропанель"><img src="assets/passport-labs.webp" alt="Разворот паспорта с биохимическим анализом и гастропанелью" loading="lazy"></figure>
+            <figure class="passport-image" role="button" tabindex="0" aria-label="Открыть разворот с результатами лабораторных исследований" data-image="assets/passport-labs.png" data-caption="Результаты лабораторных исследований и гастропанель"><img src="assets/passport-labs.png" alt="Разворот паспорта с биохимическим анализом и гастропанелью" loading="lazy"></figure>
           </article>
           <article class="passport-row">
             <div class="passport-copy"><p class="kicker">03 · Персональный план</p><h3>Клиническая интерпретация и наблюдение</h3><p>Обобщение результатов, клинические выводы и персональные рекомендации формируют основу индивидуальной стратегии наблюдения.</p></div>
-            <figure class="passport-image" role="button" tabindex="0" aria-label="Открыть разворот с клинической интерпретацией" data-image="assets/passport-plan.webp" data-caption="Клиническая интерпретация и план наблюдения"><img src="assets/passport-plan.webp" alt="Разворот паспорта с клинической интерпретацией и программой наблюдения" loading="lazy"></figure>
+            <figure class="passport-image" role="button" tabindex="0" aria-label="Открыть разворот с клинической интерпретацией" data-image="assets/passport-plan.png" data-caption="Клиническая интерпретация и план наблюдения"><img src="assets/passport-plan.png" alt="Разворот паспорта с клинической интерпретацией и программой наблюдения" loading="lazy"></figure>
           </article>
         </div>
       </div>
