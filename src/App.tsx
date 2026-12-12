@@ -1735,6 +1735,7 @@ const [cookieConsent, setCookieConsent] = useState<CookieConsent>(() => {
           <p><a href="#faq">Частые вопросы</a></p>
           <p><a href="#stati">Статьи</a></p>
           <p><a href="./roliki/">Ролики</a></p>
+          <p><a href="./gastroage/">GASTROAGE PASSPORT</a></p>
           {/* <p><a href="#kontakty">Запись на консультацию</a></p> */}
           <p><a href="#kontakty">Написать врачу</a></p>
           <p><a href="./privacy.html" target="_blank" rel="noopener noreferrer">Политика конфиденциальности</a></p>
