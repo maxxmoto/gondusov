@@ -278,6 +278,12 @@ const server = createServer(async (req, res) => {
       return;
     }
 
+    const gastroAsset = url.pathname.match(/^\/gastroage\/assets\/(.+)\.(png|jpe?g)$/i);
+    if (gastroAsset) {
+      redirect301(res, `/gastroage/assets/${gastroAsset[1]}.webp${url.search}`);
+      return;
+    }
+
     if (url.pathname === '/roliki') {
       redirect301(res, `/roliki/${url.search}`);
       return;
