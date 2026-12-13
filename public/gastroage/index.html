@@ -372,6 +372,7 @@
   <style>
     /* ---- Mobile refinements ---- */
     .hero-doc-mobile-wrap { display: none; }
+    .packages-head::after { width: 100%; opacity: 1; background-position: center; background-size: 100% 100%; }
     .benefit-item > span:not(.benefit-visual) { min-width: 0; overflow-wrap: break-word; }
     .step-flip-icon svg { width: 20px; height: 20px; stroke-width: 2.1; }
     .passport-image { background: transparent; border-color: transparent; box-shadow: none; }
@@ -389,7 +390,7 @@
         bottom: 0;
         width: 100%;
         max-width: 100%;
-        height: 49%;
+        height: 57%;
         object-fit: cover;
         object-position: center top;
         -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 28%);
@@ -404,7 +405,7 @@
         bottom: 0;
         width: 100%;
         max-width: 100%;
-        height: 49%;
+        height: 57%;
         pointer-events: none;
       }
       .hero-doc-mobile {
@@ -415,28 +416,7 @@
         object-position: center top;
       }
       .hero-inner { position: relative; z-index: 3; }
-      .hero-cta {
-        margin-top: 36px;
-        padding: 7px 7px 7px 22px;
-        gap: 14px;
-        border: 1px solid rgba(178, 148, 91, .55);
-        background: rgba(255, 253, 249, .94);
-        color: var(--ink);
-        box-shadow: 0 8px 20px rgba(55, 28, 25, .08);
-      }
-      .hero-cta:hover { background: #fffdf9; box-shadow: 0 10px 24px rgba(55, 28, 25, .12); }
-      .hero-cta .arrow {
-        display: grid;
-        place-items: center;
-        width: 38px;
-        height: 38px;
-        flex: 0 0 38px;
-        border-radius: 50%;
-        background: linear-gradient(145deg, #c6a871, #a9854d);
-        color: #fffdf9;
-        font-size: 19px;
-        line-height: 1;
-      }
+      .hero-cta { display: none; }
 
       /* PDF icon: perfectly square and centered. */
       .comparison-download { width: 56px; height: 56px; padding: 6px; justify-content: center; }
