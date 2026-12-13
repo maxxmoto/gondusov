@@ -373,6 +373,12 @@
     /* ---- Mobile refinements ---- */
     .hero-doc-mobile-wrap { display: none; }
     .packages-head::after { width: 100%; opacity: 1; background-position: center; background-size: 100% 100%; }
+    .float-telegram {
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity .25s ease, transform .25s, box-shadow .25s, visibility .25s ease;
+    }
+    .float-telegram.is-visible { opacity: 1; visibility: visible; }
     .benefit-item > span:not(.benefit-visual) { min-width: 0; overflow-wrap: break-word; }
     .step-flip-icon svg { width: 20px; height: 20px; stroke-width: 2.1; }
     .passport-image { background: transparent; border-color: transparent; box-shadow: none; }
@@ -848,6 +854,15 @@
     });
     lightbox.querySelector('.close').addEventListener('click',()=>lightbox.close());
     lightbox.addEventListener('click',e=>{if(e.target===lightbox)lightbox.close()});
+    const floatTelegram=document.querySelector('.float-telegram');
+    if(floatTelegram){
+      const syncFloatTelegram=()=>{
+        floatTelegram.classList.toggle('is-visible',window.scrollY>window.innerHeight*0.6);
+      };
+      syncFloatTelegram();
+      window.addEventListener('scroll',syncFloatTelegram,{passive:true});
+      window.addEventListener('resize',syncFloatTelegram);
+    }
   </script>
   <script>
     (function () {
