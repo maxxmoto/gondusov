@@ -4037,6 +4037,8 @@ a.workplace-item {
   line-height: 1.2;
 }
 .gastroage-promo-btn {
+  position: relative;
+  overflow: hidden;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -4050,6 +4052,22 @@ a.workplace-item {
   font-weight: 700;
   text-decoration: none;
   transition: background .2s, transform .2s, box-shadow .2s;
+}
+.gastroage-promo-btn::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 55%;
+  height: 220%;
+  transform: translate(-60%, -50%) skewX(-20deg);
+  background: linear-gradient(100deg, rgba(255,255,255,0), rgba(255,255,255,.32) 40%, rgba(255,255,255,.78) 50%, rgba(255,255,255,.32) 60%, rgba(255,255,255,0));
+  animation: gastroAgeSheen 2.8s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes gastroAgeSheen {
+  0% { transform: translate(-320%, -50%) skewX(-20deg); }
+  45%, 100% { transform: translate(220%, -50%) skewX(-20deg); }
 }
 .gastroage-promo-btn span { font-size: 20px; line-height: 1; transition: transform .2s; }
 .gastroage-promo-btn:hover {
@@ -4070,9 +4088,7 @@ a.workplace-item {
   border-radius: 12px;
   filter: drop-shadow(18px 24px 26px rgba(22, 4, 9, .42));
   transform: rotate(3deg);
-  transition: transform .35s ease;
 }
-.gastroage-promo-inner:hover .gastroage-promo-visual img { transform: rotate(0) translateY(-5px) scale(1.02); }
 .gastroage-promo-badge {
   position: absolute;
   right: 0;

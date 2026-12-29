@@ -851,6 +851,7 @@ const [cookieConsent, setCookieConsent] = useState<CookieConsent>(() => {
           <a href="#kogda-obratitsya" onClick={closeMobileMenu}>Когда обратиться</a>
           <a href="#stati" onClick={closeMobileMenu}>Статьи</a>
           <a href="#roliki" onClick={closeMobileMenu}>Ролики</a>
+          <a href="./gastroage/" onClick={closeMobileMenu}>GASTROAGE PASSPORT</a>
           <a href="#kontakty" onClick={closeMobileMenu}>Контакты</a>
           <a href="tel:+79185680599" className="mobile-menu-phone" onClick={closeMobileMenu}>
             +7 918 568-05-99
@@ -1136,18 +1137,12 @@ const [cookieConsent, setCookieConsent] = useState<CookieConsent>(() => {
             <h2>GASTROAGE <span>PASSPORT</span></h2>
             <p className="gastroage-promo-lead">Персональная стратегия здоровья желудочно-кишечного тракта</p>
             <p className="gastroage-promo-text">Гастроэнтерология, высокотехнологичная эндоскопия и превентивная медицина — в одной программе.</p>
-            <ul className="gastroage-promo-points">
-              <li>3 формата программы</li>
-              <li>Диагностика и профилактика</li>
-              <li>План наблюдения до 10 лет</li>
-            </ul>
             <a className="gastroage-promo-btn" href="./gastroage/">
               Смотреть программу <span aria-hidden="true">→</span>
             </a>
           </div>
           <div className="gastroage-promo-visual">
             <img src="./gastroage/assets/package-complete.webp" alt="GASTROAGE PASSPORT COMPLETE — программа персонального здоровья ЖКТ" loading="lazy" decoding="async" />
-            <span className="gastroage-promo-badge">Авторская методика</span>
           </div>
         </div>
       </section>
@@ -1712,6 +1707,7 @@ const [cookieConsent, setCookieConsent] = useState<CookieConsent>(() => {
             <p><a href="#konsultaciya">Как проходит консультация</a></p>
             <p><a href="#stati">Статьи</a></p>
             <p><a href="./roliki/">Ролики</a></p>
+            <p><a href="./gastroage/">GASTROAGE PASSPORT</a></p>
             {/* <p><a href="#kontakty">Запись на консультацию</a></p> */}
             <p><a href="#kontakty">Написать врачу</a></p>
           </nav>
