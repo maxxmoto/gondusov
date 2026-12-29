@@ -1127,6 +1127,30 @@ const [cookieConsent, setCookieConsent] = useState<CookieConsent>(() => {
         </div>
       </section>
 
+      {/* GASTROAGE PASSPORT */}
+      <section className="gastroage-promo" id="gastroage">
+        <div className="gastroage-promo-inner fade-in">
+          <div className="gastroage-promo-copy">
+            <span className="gastroage-promo-kicker">Авторская программа</span>
+            <h2>GASTROAGE <span>PASSPORT</span></h2>
+            <p className="gastroage-promo-lead">Персональная стратегия здоровья желудочно-кишечного тракта</p>
+            <p className="gastroage-promo-text">Гастроэнтерология, высокотехнологичная эндоскопия и превентивная медицина — в одной программе.</p>
+            <ul className="gastroage-promo-points">
+              <li>3 формата программы</li>
+              <li>Диагностика и профилактика</li>
+              <li>План наблюдения до 10 лет</li>
+            </ul>
+            <a className="gastroage-promo-btn" href="./gastroage/">
+              Смотреть программу <span aria-hidden="true">→</span>
+            </a>
+          </div>
+          <div className="gastroage-promo-visual">
+            <img src="./gastroage/assets/package-complete.webp" alt="GASTROAGE PASSPORT COMPLETE — программа персонального здоровья ЖКТ" loading="lazy" decoding="async" />
+            <span className="gastroage-promo-badge">Авторская методика</span>
+          </div>
+        </div>
+      </section>
+
       {/* Workplaces Marquee */}
       <div className="workplaces-marquee-section">
         <div className="workplaces-marquee">
