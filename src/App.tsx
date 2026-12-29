@@ -1,6 +1,5 @@
 import React, { useState, useEffect, useLayoutEffect, useRef } from 'react';
 import {
-  StethoscopeIcon,
   EndoscopeIcon,
   MicroscopeIcon,
   ScissorsIcon,
@@ -22,7 +21,6 @@ const RESIDENCY_PHOTO = './ординатура.webp';
 const ENDOSCOPY_PHOTO = './endoscopy.webp';
 
 const SERVICE_IMAGES = {
-  consultation: './service-consultation.webp',
   gastroscopy: './service-gastroscopy.webp',
   colonoscopy: './service-colonoscopy.webp',
   polyps: './service-polyps.webp',
@@ -275,18 +273,6 @@ const SERVICES: {
   details: string[];
 }[] = [
   {
-    title: 'Консультация гастроэнтеролога',
-    desc: 'Диагностика и лечение заболеваний ЖКТ, рекомендации по питанию и образу жизни.',
-    img: SERVICE_IMAGES.consultation,
-    icon: <StethoscopeIcon />,
-    details: [
-      'Детальный разбор жалоб и истории болезни',
-      'Оценка результатов анализов и ранее проведённых исследований',
-      'Индивидуальные рекомендации по питанию и образу жизни',
-      'Составление плана лечения и дальнейшего наблюдения',
-    ],
-  },
-  {
     title: 'Гастроскопия',
     desc: 'Исследование пищевода, желудка и двенадцатиперстной кишки с биопсией.',
     img: SERVICE_IMAGES.gastroscopy,
@@ -398,14 +384,12 @@ function formatPhone(raw: string): string {
 
 function App() {
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [tgPromptOpen, setTgPromptOpen] = useState(false);
   const [writeModalOpen, setWriteModalOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [phoneValue, setPhoneValue] = useState('+7');
 const [isHeaderScrolled, setIsHeaderScrolled] = useState(false);
 const [showFloat, setShowFloat] = useState(false);
 const [showToTop, setShowToTop] = useState(false);
-  const [chatOpen, setChatOpen] = useState(false);
   const [currentSlide, setCurrentSlide] = useState(0);
   const [selectedSymptoms, setSelectedSymptoms] = useState<number[]>([]);
   const [hasAnimated, setHasAnimated] = useState(false);
@@ -645,18 +629,6 @@ const [cookieConsent, setCookieConsent] = useState<CookieConsent>(() => {
   }, []);
 
   useEffect(() => {
-    let intervalId: number | undefined;
-    const first = window.setTimeout(() => {
-      setChatOpen(true);
-      intervalId = window.setInterval(() => setChatOpen(true), 30000);
-    }, 20000);
-    return () => {
-      window.clearTimeout(first);
-      if (intervalId) window.clearInterval(intervalId);
-    };
-  }, []);
-
-  useEffect(() => {
     const whenVisitSection = document.getElementById('when-visit');
     if (!whenVisitSection) return;
 
@@ -697,16 +669,6 @@ const [cookieConsent, setCookieConsent] = useState<CookieConsent>(() => {
 
   const closeModal = () => {
     setIsModalOpen(false);
-    document.body.style.overflow = '';
-  };
-
-  const openTgPrompt = () => {
-    setTgPromptOpen(true);
-    document.body.style.overflow = 'hidden';
-  };
-
-  const closeTgPrompt = () => {
-    setTgPromptOpen(false);
     document.body.style.overflow = '';
   };
 
@@ -796,10 +758,10 @@ const [cookieConsent, setCookieConsent] = useState<CookieConsent>(() => {
           <a href="#obo-mne">Обо мне</a>
           <a href="#uslugi">Услуги</a>
           <a href="#podhod">Подход</a>
-          <a href="#kogda-obratitsya">Когда обратиться</a>
+          <a href="#kogda-obratitsya">Когда обратиться ко мне</a>
+          <a href="#kontakty">Контакты</a>
           <a href="#stati">Статьи</a>
           <a href="#roliki">Ролики</a>
-          <a href="#kontakty">Контакты</a>
         </nav>
 
         <div className="header-actions">
@@ -848,11 +810,11 @@ const [cookieConsent, setCookieConsent] = useState<CookieConsent>(() => {
           <a href="#obo-mne" onClick={closeMobileMenu}>Обо мне</a>
           <a href="#uslugi" onClick={closeMobileMenu}>Услуги</a>
           <a href="#podhod" onClick={closeMobileMenu}>Подход</a>
-          <a href="#kogda-obratitsya" onClick={closeMobileMenu}>Когда обратиться</a>
-          <a href="#stati" onClick={closeMobileMenu}>Статьи</a>
-          <a href="#roliki" onClick={closeMobileMenu}>Ролики</a>
+          <a href="#kogda-obratitsya" onClick={closeMobileMenu}>Когда обратиться ко мне</a>
           <a href="./gastroage/" onClick={closeMobileMenu}>GASTROAGE PASSPORT</a>
           <a href="#kontakty" onClick={closeMobileMenu}>Контакты</a>
+          <a href="#stati" onClick={closeMobileMenu}>Статьи</a>
+          <a href="#roliki" onClick={closeMobileMenu}>Ролики</a>
           <a href="tel:+79185680599" className="mobile-menu-phone" onClick={closeMobileMenu}>
             +7 918 568-05-99
           </a>
@@ -1186,9 +1148,9 @@ const [cookieConsent, setCookieConsent] = useState<CookieConsent>(() => {
       <div className="approach-section" id="podhod">
         <div className="approach-content">
           <h2 className="section-title fade-in">Комплексный подход к здоровью</h2>
-          <p className="fade-in">Основная задача — не только убрать неприятные симптомы, но и понять их причину. Большое внимание уделяется ранней диагностике заболеваний желудка и кишечника. Многие серьёзные изменения могут долго не вызывать заметных симптомов, поэтому своевременное обследование играет важную роль.</p>
-          <p className="fade-in">При необходимости используются гастроскопия, колоноскопия, лабораторные анализы и другие исследования. Также учитываются питание, вес, образ жизни и факторы риска.</p>
-          <p className="fade-in">Особое направление работы — профилактика онкологических заболеваний желудочно-кишечного тракта. Современная эндоскопия позволяет обнаруживать некоторые опасные изменения на ранних стадиях и вовремя определять дальнейшую тактику.</p>
+          <p className="fade-in">Основная задача — найти первопричину ваших симптомов и понять, что скрывается за ними. Начинать нужно не с неприятных симптомов, а с поиска причины, которая их вызывает.</p>
+          <p className="fade-in">Я смотрю на организм со всех сторон: эндоскопия, питание, образ жизни и факторы риска. Это не оценка отдельных органов ЖКТ, а целостный взгляд на организм и его состояние.</p>
+          <p className="fade-in">При необходимости используются гастроскопия, колоноскопия, лабораторные анализы и другие исследования. Также учитываются питание, вес, образ жизни и факторы риска — чтобы найти причину, а не только убрать симптом. Именно такой подход лежит в основе программы GASTROAGE PASSPORT.</p>
         </div>
         <div className="approach-photo">
           <Picture src="./IMG_3930.webp" alt="Медицинская литература по гастроэнтерологии и визитки врача" className="approach-photo-left" loading="lazy" />
@@ -1200,14 +1162,14 @@ const [cookieConsent, setCookieConsent] = useState<CookieConsent>(() => {
       {/* When to Visit Section */}
       <section className="when-visit" id="kogda-obratitsya">
         <div className="when-visit-content">
-          <h2 className="section-title fade-in">Когда стоит обратиться к врачу</h2>
+          <h2 className="section-title fade-in">Когда стоит обратиться ко мне</h2>
           <p className="section-subtitle fade-in">Выбери свою проблему:</p>
           <div className="symptoms-list fade-in">
             {symptoms.map((symptom, index) => (
               <div
                 key={index}
                 className={`symptom-item ${selectedSymptoms.includes(index) ? 'selected' : ''}`}
-                onClick={() => { toggleSymptom(index); openTgPrompt(); }}
+                onClick={() => toggleSymptom(index)}
               >
                 <span className={`check symptom-check-${index} ${selectedSymptoms.includes(index) ? 'permanent' : ''}`}>
                   <CheckIcon />
@@ -1703,18 +1665,18 @@ const [cookieConsent, setCookieConsent] = useState<CookieConsent>(() => {
             <p><a href="#obo-mne">О враче</a></p>
             <p><a href="#uslugi">Услуги</a></p>
             <p><a href="#podhod">Комплексный подход</a></p>
-            <p><a href="#kogda-obratitsya">Когда обратиться к врачу</a></p>
+            <p><a href="#kogda-obratitsya">Когда обратиться ко мне</a></p>
             <p><a href="#konsultaciya">Как проходит консультация</a></p>
-            <p><a href="#stati">Статьи</a></p>
-            <p><a href="./roliki/">Ролики</a></p>
             <p><a href="./gastroage/">GASTROAGE PASSPORT</a></p>
             {/* <p><a href="#kontakty">Запись на консультацию</a></p> */}
             <p><a href="#kontakty">Написать врачу</a></p>
+            <p><a href="#stati">Статьи</a></p>
+            <p><a href="./roliki/">Ролики</a></p>
           </nav>
 
           <nav aria-label="Услуги врача">
             <h4>Услуги</h4>
-            <p><a href="#uslugi">Консультация гастроэнтеролога</a></p>
+            <p><a href="#konsultaciya">Консультация гастроэнтеролога</a></p>
             <p><a href="#uslugi">Гастроскопия</a></p>
             <p><a href="#uslugi">Колоноскопия с NBI</a></p>
             <p><a href="#uslugi">Удаление полипов и аденом</a></p>
@@ -1749,16 +1711,16 @@ const [cookieConsent, setCookieConsent] = useState<CookieConsent>(() => {
           <p><a href="#obo-mne">О враче</a></p>
           <p><a href="#uslugi">Услуги</a></p>
           <p><a href="#podhod">Комплексный подход к здоровью</a></p>
-          <p><a href="#kogda-obratitsya">Когда обратиться к врачу</a></p>
+          <p><a href="#kogda-obratitsya">Когда обратиться ко мне</a></p>
           <p><a href="#konsultaciya">Как проходит консультация</a></p>
           <p><a href="#rezultaty">Результаты</a></p>
           <p><a href="#dokumenty">Документы</a></p>
           <p><a href="#faq">Частые вопросы</a></p>
-          <p><a href="#stati">Статьи</a></p>
-          <p><a href="./roliki/">Ролики</a></p>
           <p><a href="./gastroage/">GASTROAGE PASSPORT</a></p>
           {/* <p><a href="#kontakty">Запись на консультацию</a></p> */}
           <p><a href="#kontakty">Написать врачу</a></p>
+          <p><a href="#stati">Статьи</a></p>
+          <p><a href="./roliki/">Ролики</a></p>
           <p><a href="./privacy.html" target="_blank" rel="noopener noreferrer">Политика конфиденциальности</a></p>
           <p><a href="./agreement.html" target="_blank" rel="noopener noreferrer">Согласие на обработку ПД</a></p>
         </nav>
@@ -1863,28 +1825,6 @@ const [cookieConsent, setCookieConsent] = useState<CookieConsent>(() => {
         </div>
       )}
 
-      {/* Telegram prompt (вместо формы) */}
-      {tgPromptOpen && (
-        <div className="modal-overlay" onClick={(e) => { if (e.target === e.currentTarget) closeTgPrompt(); }}>
-          <div className="modal tg-prompt">
-            <button className="modal-close" onClick={closeTgPrompt} aria-label="Закрыть">
-              <CloseIcon />
-            </button>
-            <h3>Напишите мне в Telegram</h3>
-            <p className="tg-prompt-text">Опишите свою проблему — я отвечу лично и подскажу, что делать дальше.</p>
-            <a
-              href={TG_CONTACT_HREF}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="modal-submit tg-prompt-btn"
-            >
-              <img src="./telegram.webp" className="btn-tg-icon" alt="" width={18} height={18} />
-              Написать в Telegram
-            </a>
-          </div>
-        </div>
-      )}
-
       {/* Write / contact chooser modal */}
       {writeModalOpen && (
         <div
@@ -1956,35 +1896,7 @@ const [cookieConsent, setCookieConsent] = useState<CookieConsent>(() => {
         </div>
       )}
 
-      {/* Chat widget */}
-      {chatOpen && (
-        <div className="chat-widget" role="dialog" aria-label="Чат с врачом">
-          <div className="chat-head">
-            <img src="./chatlogo.webp" alt="Гондусов Денис" className="chat-avatar" width={38} height={38} />
-            <span className="chat-head-text">
-              <span className="chat-head-name">Гондусов Денис</span>
-              <span className="chat-head-status">онлайн · гастроэнтеролог</span>
-            </span>
-            <button type="button" className="chat-close" onClick={() => setChatOpen(false)} aria-label="Закрыть">
-              <CloseIcon />
-            </button>
-          </div>
-          <div className="chat-body">
-            <div className="chat-bubble">
-              <p>Здравствуйте! Я — врач Денис Вадимович Гондусов. Задайте свой вопрос — отвечу лично.</p>
-            </div>
-            <button
-              type="button"
-              className="chat-cta"
-              onClick={() => setWriteModalOpen(true)}
-            >
-              Написать
-            </button>
-          </div>
-        </div>
-      )}
-
-      {showToTop && !chatOpen && (
+      {showToTop && (
         <button
           type="button"
           className="to-top"
