@@ -886,7 +886,7 @@ const [cookieConsent, setCookieConsent] = useState<CookieConsent>(() => {
         </a>
       </div>
 
-      {/* Video Introduction */}
+      {/* Video Introduction — временно скрыто, код сохранён для возврата
       <section className="visitka-section" id="video">
         <div className="visitka-inner">
           <div className="visitka-text">
@@ -938,6 +938,7 @@ const [cookieConsent, setCookieConsent] = useState<CookieConsent>(() => {
           </div>
         </div>
       </section>
+      */}
 
       {/* About Section */}
       <section className="about-section" id="obo-mne">
